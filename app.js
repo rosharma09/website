@@ -10,6 +10,60 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
+     DYNAMIC GALLERY LOADING FROM feed.json
+     ========================================================================== */
+  async function loadFeed() {
+    try {
+      const res = await fetch('feed.json?v=' + Date.now());
+      if (!res.ok) return;
+      const data = await res.json();
+      const posts = data.posts || [];
+
+      // Populates Travel Carousel
+      const travelCarousel = document.getElementById('postsCarousel');
+      if (travelCarousel) {
+        const travelPosts = posts.filter(p => p.category === 'travel');
+        travelCarousel.innerHTML = travelPosts.map(post => `
+          <a class="post-slide" href="${post.url}" target="_blank" rel="noopener">
+            <div class="post-img" style="background-image:url('${post.image}')"></div>
+            <div class="post-info">
+              <span class="post-cat">${post.location}</span>
+              <span class="post-title">${post.title}</span>
+            </div>
+            <span class="post-ig-pill"><i data-lucide="instagram"></i> View on Instagram</span>
+          </a>
+        `).join('');
+      }
+
+      // Populates Outfits Grid
+      const outfitGrid = document.querySelector('[data-panel="outfits"] .outfit-grid');
+      if (outfitGrid) {
+        const outfitPosts = posts.filter(p => p.category === 'outfit' || p.category === 'outfits');
+        outfitGrid.innerHTML = outfitPosts.map(post => `
+          <a class="outfit-card spotlight-card" href="${post.url}" target="_blank" rel="noopener">
+            <div class="outfit-img" style="background-image:url('${post.image}')"></div>
+            <div class="outfit-meta">
+              <span class="outfit-loc">${post.location}</span>
+              <span class="outfit-vibe">${post.title}</span>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      // Re-initialize Lucide Icons for dynamically injected elements
+      if (window.lucide) window.lucide.createIcons();
+
+      // Re-initialize Carousel after DOM update
+      if (typeof initCarousel === 'function') initCarousel();
+
+    } catch (e) {
+      console.warn('Could not load feed.json, falling back to static content.', e);
+    }
+  }
+
+  loadFeed();
+
+  /* ==========================================================================
      WORK SECTION — Tab Switching (Travel / Tech / Outfits)
      ========================================================================== */
   const workTabs = document.querySelectorAll('.work-tab');
