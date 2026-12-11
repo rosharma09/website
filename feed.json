@@ -2,61 +2,61 @@
   "posts": [
     {
       "id": "p1",
-      "category": "travel",
-      "location": "Resort, Ooty",
-      "title": "Outfit + misty ridges at dawn",
+      "category": "outfit",
+      "location": "Ooty",
+      "title": "Misty morning fit",
       "image": "assets/posts/p1.jpg",
-      "url": "https://www.instagram.com/p/DL7ZmekvhfT/",
+      "url": "https://www.instagram.com/p/DgpVWlFE_PU/?img_index=1",
       "date": "2026-08-01"
     },
     {
       "id": "p2",
-      "category": "travel",
-      "location": "Resort, Munnar",
-      "title": "Golden hour by the forest",
+      "category": "outfit",
+      "location": "Munnar",
+      "title": "Earth tones by the forest",
       "image": "assets/posts/p2.jpg",
-      "url": "https://www.instagram.com/p/DH3r3UtTNmh/",
+      "url": "https://www.instagram.com/p/DJPwjA8TeVe/?img_index=1",
       "date": "2026-07-15"
     },
     {
       "id": "p3",
       "category": "outfit",
-      "location": "Heritage stay, Kodaikanal",
-      "title": "Outfit against ancient stone",
+      "location": "Kodaikanal",
+      "title": "Heritage stone & layers",
       "image": "assets/posts/p3.jpg",
-      "url": "https://www.instagram.com/p/DA0LVQEvaoH/",
+      "url": "https://www.instagram.com/p/DH3r3UtTNmh/?img_index=1",
       "date": "2026-06-20"
     },
     {
       "id": "p4",
-      "category": "travel",
-      "location": "Resort, Ooty",
-      "title": "High peaks, open skies",
+      "category": "outfit",
+      "location": "Ooty",
+      "title": "Open skies layering",
       "image": "assets/posts/p4.jpg",
-      "url": "https://www.instagram.com/p/Dbk38cXj4tu/",
+      "url": "https://www.instagram.com/p/DHnH3PeTiMW/?img_index=1",
       "date": "2026-05-10"
     },
     {
       "id": "p5",
-      "category": "travel",
-      "location": "Jim Corbett",
-      "title": "Finding tiger trails",
+      "category": "outfit",
+      "location": "Goa",
+      "title": "Coastal evening vibe",
       "image": "assets/posts/p5.jpg",
-      "url": "https://www.instagram.com/p/DW3utm_j4sD/",
+      "url": "https://www.instagram.com/p/DZkIXliDzZK/?img_index=5",
       "date": "2026-04-05"
     },
     {
       "id": "p6",
-      "category": "travel",
-      "location": "Resort, Munnar",
-      "title": "Disconnect to reconnect",
+      "category": "outfit",
+      "location": "Munnar",
+      "title": "Casual travel knitwear",
       "image": "assets/posts/p6.jpg",
-      "url": "https://www.instagram.com/p/DIHGs4VzeKH/",
+      "url": "https://www.instagram.com/p/Dbk38cXj4tu/?img_index=4",
       "date": "2026-03-18"
     },
     {
       "id": "p7",
-      "category": "outfit",
+      "category": "travel",
       "location": "Goa",
       "title": "Coastal vibes",
       "image": "assets/posts/p7.jpg",
@@ -65,7 +65,7 @@
     }
   ],
   "meta": {
-    "lastUpdated": "2026-09-06",
+    "lastUpdated": "2026-12-11",
     "note": "Update this file manually or use the Instagram Bookmarklet. See SETUP.md for instructions."
   }
 }
