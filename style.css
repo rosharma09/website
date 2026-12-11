@@ -1577,6 +1577,8 @@ body.cursor-on-link #cursor-ring {
   flex-direction: column;
   overflow: hidden;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
