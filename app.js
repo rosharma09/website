@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     DYNAMIC GALLERY LOADING FROM feed.json
+     DYNAMIC GALLERY LOADING FROM feed.json & GLIMPSE MODAL
      ========================================================================== */
   async function loadFeed() {
     try {
@@ -19,36 +19,55 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       const posts = data.posts || [];
 
-      // Populates Travel Carousel
+      // 1. Travel Carousel
       const travelCarousel = document.getElementById('postsCarousel');
       if (travelCarousel) {
         const travelPosts = posts.filter(p => p.category === 'travel');
         travelCarousel.innerHTML = travelPosts.map(post => `
-          <a class="post-slide" href="${post.url}" target="_blank" rel="noopener">
+          <div class="post-slide" data-post='${JSON.stringify(post)}'>
             <div class="post-img" style="background-image:url('${post.image}')"></div>
             <div class="post-info">
               <span class="post-cat">${post.location}</span>
               <span class="post-title">${post.title}</span>
             </div>
-            <span class="post-ig-pill"><i data-lucide="instagram"></i> View on Instagram</span>
-          </a>
+            <span class="post-ig-pill"><i data-lucide="eye"></i> Glimpse</span>
+          </div>
         `).join('');
       }
 
-      // Populates Outfits Grid
-      const outfitGrid = document.querySelector('[data-panel="outfits"] .outfit-grid');
-      if (outfitGrid) {
-        const outfitPosts = posts.filter(p => p.category === 'outfit' || p.category === 'outfits');
-        outfitGrid.innerHTML = outfitPosts.map(post => `
-          <a class="outfit-card spotlight-card" href="${post.url}" target="_blank" rel="noopener">
-            <div class="outfit-img" style="background-image:url('${post.image}')"></div>
-            <div class="outfit-meta">
-              <span class="outfit-loc">${post.location}</span>
-              <span class="outfit-vibe">${post.title}</span>
+      // 2. Tech Grid
+      const techGrid = document.querySelector('[data-panel="tech"] .tech-grid');
+      if (techGrid) {
+        const techPosts = posts.filter(p => p.category === 'tech');
+        techGrid.innerHTML = techPosts.map(post => {
+          let icon = 'laptop';
+          if (post.title.toLowerCase().includes('speaker') || post.title.toLowerCase().includes('marshall')) {
+            icon = 'speaker';
+          } else if (post.title.toLowerCase().includes('desk') || post.title.toLowerCase().includes('setup')) {
+            icon = 'monitor';
+          }
+          return `
+            <div class="tech-card spotlight-card" data-post='${JSON.stringify(post)}'>
+              <div class="tech-info-full">
+                <div class="tech-icon-large"><i data-lucide="${icon}"></i></div>
+                <div class="tech-badge">${post.tag || 'Instagram Reel'}</div>
+                <h3 class="tech-title">${post.title}</h3>
+                <p class="tech-desc">${post.location}</p>
+                <span class="tech-preview-btn"><i data-lucide="eye"></i> Glimpse Reel</span>
+              </div>
             </div>
-          </a>
-        `).join('');
+          `;
+        }).join('');
       }
+
+      // Attach Modal Listeners
+      document.querySelectorAll('[data-post]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          const post = JSON.parse(card.getAttribute('data-post'));
+          openGlimpseModal(post);
+        });
+      });
 
       // Re-initialize Lucide Icons for dynamically injected elements
       if (window.lucide) window.lucide.createIcons();
@@ -60,6 +79,31 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('Could not load feed.json, falling back to static content.', e);
     }
   }
+
+  // --- GLIMPSE MODAL LOGIC ---
+  const modal = document.getElementById('glimpseModal');
+  const closeBtn = document.getElementById('glimpseClose');
+
+  function openGlimpseModal(post) {
+    document.getElementById('glimpseImg').style.backgroundImage = `url('${post.image}')`;
+    document.getElementById('glimpseCategory').textContent = post.category;
+    document.getElementById('glimpseLocation').textContent = post.location;
+    document.getElementById('glimpseTitle').textContent = post.title;
+
+    const link = document.getElementById('glimpseLink');
+    link.href = post.url;
+    link.querySelector('span').textContent = post.category === 'tech' ? 'View Reel' : 'View on Instagram';
+
+    modal.classList.add('is-open');
+  }
+
+  function closeGlimpseModal() {
+    modal.classList.remove('is-open');
+  }
+
+  closeBtn.addEventListener('click', closeGlimpseModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeGlimpseModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGlimpseModal(); });
 
   loadFeed();
 
@@ -323,72 +367,89 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-    /* ============================================================================
-      SPOTLIGHT SCROLL — Centered, circular post wheel
-      ============================================================================ */
-  const carousel  = document.getElementById('postsCarousel');
-  const slides    = carousel ? Array.from(carousel.querySelectorAll('.post-slide')) : [];
-  const dotsWrap  = document.getElementById('carouselDots');
-  const prevBtn   = document.getElementById('carouselPrev');
-  const nextBtn   = document.getElementById('carouselNext');
+  /* ============================================================================
+     SPOTLIGHT SCROLL — Centered, circular post wheel
+     ============================================================================ */
+  function initCarousel() {
+    const carousel  = document.getElementById('postsCarousel');
+    if (!carousel) return;
 
-  if (carousel && slides.length) {
-    // Build dots
-    const dots = slides.map((_, i) => {
-      const d = document.createElement('button');
-      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', `Post ${i + 1}`);
-      d.addEventListener('click', () => scrollToSlide(i));
-      if (dotsWrap) dotsWrap.appendChild(d);
-      return d;
-    });
+    const slides    = Array.from(carousel.querySelectorAll('.post-slide'));
+    const dotsWrap  = document.getElementById('carouselDots');
+    const prevBtn   = document.getElementById('carouselPrev');
+    const nextBtn   = document.getElementById('carouselNext');
 
-    /** Find which slide is closest to the carousel's horizontal centre */
-    function getActiveIndex() {
-      const carouselRect = carousel.getBoundingClientRect();
-      const centre = carouselRect.left + carouselRect.width / 2;
-      let bestIdx = 0, bestDist = Infinity;
-      slides.forEach((s, i) => {
-        const r = s.getBoundingClientRect();
-        const dist = Math.abs(r.left + r.width / 2 - centre);
-        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+    if (dotsWrap) dotsWrap.innerHTML = ''; // Clear previous dots if any
+
+    if (slides.length) {
+      // Build dots
+      const dots = slides.map((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', `Post ${i + 1}`);
+        d.addEventListener('click', () => scrollToSlide(i));
+        if (dotsWrap) dotsWrap.appendChild(d);
+        return d;
       });
-      return bestIdx;
+
+      /** Find which slide is closest to the carousel's horizontal centre */
+      function getActiveIndex() {
+        const carouselRect = carousel.getBoundingClientRect();
+        const centre = carouselRect.left + carouselRect.width / 2;
+        let bestIdx = 0, bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const r = s.getBoundingClientRect();
+          const dist = Math.abs(r.left + r.width / 2 - centre);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+        });
+        return bestIdx;
+      }
+
+      function updateActive() {
+        const idx = getActiveIndex();
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      /** Scroll carousel so slide at index is centred */
+      function scrollToSlide(index, behavior = 'smooth') {
+        const normalizedIndex = (index + slides.length) % slides.length;
+        const slide = slides[normalizedIndex];
+        const carouselRect = carousel.getBoundingClientRect();
+        const slideRect = slide.getBoundingClientRect();
+        const offset = slideRect.left - carouselRect.left
+                     - (carouselRect.width / 2 - slideRect.width / 2);
+        carousel.scrollBy({ left: offset, behavior });
+      }
+
+      // Arrow buttons
+      if (prevBtn) {
+        // Remove old listeners by cloning
+        const newPrev = prevBtn.cloneNode(true);
+        prevBtn.parentNode.replaceChild(newPrev, prevBtn);
+        newPrev.addEventListener('click', () => {
+          scrollToSlide(getActiveIndex() - 1);
+        });
+      }
+      if (nextBtn) {
+        const newNext = nextBtn.cloneNode(true);
+        nextBtn.parentNode.replaceChild(newNext, nextBtn);
+        newNext.addEventListener('click', () => {
+          scrollToSlide(getActiveIndex() + 1);
+        });
+      }
+
+      carousel.addEventListener('scroll', updateActive, { passive: true });
+
+      // Start on the middle post so the wheel is centered on first render.
+      requestAnimationFrame(() => {
+        scrollToSlide(Math.floor(slides.length / 2), 'auto');
+        updateActive();
+      });
     }
-
-    function updateActive() {
-      const idx = getActiveIndex();
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    }
-
-    /** Scroll carousel so slide at index is centred */
-    function scrollToSlide(index, behavior = 'smooth') {
-      const normalizedIndex = (index + slides.length) % slides.length;
-      const slide = slides[normalizedIndex];
-      const carouselRect = carousel.getBoundingClientRect();
-      const slideRect = slide.getBoundingClientRect();
-      const offset = slideRect.left - carouselRect.left
-                   - (carouselRect.width / 2 - slideRect.width / 2);
-      carousel.scrollBy({ left: offset, behavior });
-    }
-
-    // Arrow buttons
-    if (prevBtn) prevBtn.addEventListener('click', () => {
-      scrollToSlide(getActiveIndex() - 1);
-    });
-    if (nextBtn) nextBtn.addEventListener('click', () => {
-      scrollToSlide(getActiveIndex() + 1);
-    });
-
-    carousel.addEventListener('scroll', updateActive, { passive: true });
-
-    // Start on the middle post so the wheel is centered on first render.
-    requestAnimationFrame(() => {
-      scrollToSlide(Math.floor(slides.length / 2), 'auto');
-      updateActive();
-    });
   }
+
+  initCarousel();
 
     /* ==========================================================================
      CUSTOM CURSOR — DOT + LERP RING
