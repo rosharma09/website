@@ -2325,6 +2325,29 @@ body.cursor-on-link #cursor-ring {
   position: relative;
 }
 
+/* Tech reels: no local cover — branded dark panel, not a blank box */
+.glimpse-modal-img.is-no-image {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.08) 0%, transparent 60%),
+    linear-gradient(to bottom, #161616, #0A0A0A);
+}
+
+.glimpse-modal-img.is-no-image::before {
+  content: '▶  REEL';
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.25rem;
+  background: rgba(255,255,255,0.04);
+}
+
 .glimpse-modal-close {
   position: absolute;
   top: 1rem;

@@ -3,7 +3,7 @@
     {
       "id": "t1",
       "category": "travel",
-      "location": "Ooty",
+      "location": "Resort · Ooty",
       "title": "Mango Hill Shola, Ooty",
       "image": "assets/posts/p1.jpg",
       "url": "https://www.instagram.com/p/DL7ZmekvhfT/",
@@ -12,7 +12,7 @@
     {
       "id": "t2",
       "category": "travel",
-      "location": "Kodaikanal",
+      "location": "Villa · Kodaikanal",
       "title": "Villa Retreat — Princess of Hills",
       "image": "assets/posts/p3.jpg",
       "url": "https://www.instagram.com/p/DA0LVQEvaoH/",
@@ -21,7 +21,7 @@
     {
       "id": "t3",
       "category": "travel",
-      "location": "Corbett",
+      "location": "Resort · Corbett",
       "title": "Saraca Resort & Spa, Corbett",
       "image": "assets/posts/p5.jpg",
       "url": "https://www.instagram.com/p/DW3utm_j4sD/",
@@ -30,7 +30,7 @@
     {
       "id": "t4",
       "category": "travel",
-      "location": "Munnar",
+      "location": "Resort · Munnar",
       "title": "Eden Woods Resort, Munnar",
       "image": "assets/posts/p2.jpg",
       "url": "https://www.instagram.com/p/DH3r3UtTNmh/",
@@ -39,7 +39,7 @@
     {
       "id": "t5",
       "category": "travel",
-      "location": "Ooty",
+      "location": "Farm Resort · Ooty",
       "title": "Destiny Farm Resort, Ooty",
       "image": "assets/posts/p4.jpg",
       "url": "https://www.instagram.com/p/Dbk38cXj4tu/",
@@ -48,7 +48,7 @@
     {
       "id": "t6",
       "category": "travel",
-      "location": "Munnar",
+      "location": "Retreat · Munnar",
       "title": "Tulsi Village Retreat, Munnar KL",
       "image": "assets/posts/p6.jpg",
       "url": "https://www.instagram.com/p/DIHGs4VzeKH/",
@@ -57,8 +57,8 @@
     {
       "id": "tc1",
       "category": "tech",
-      "location": "Apple Ecosystem",
-      "title": "Apple MacBook Air M5",
+      "location": "Travel Editing Setup",
+      "title": "MacBook Air M5 — On the Road",
       "type": "laptop",
       "tag": "Featured Reel",
       "url": "https://www.instagram.com/reel/De1XToBvGcT/",
@@ -67,8 +67,8 @@
     {
       "id": "tc2",
       "category": "tech",
-      "location": "Acoustic Gear",
-      "title": "Marshall Acton 3",
+      "location": "Desk · Acoustic Gear",
+      "title": "Marshall Acton 3 — Desk Audio",
       "type": "speaker",
       "tag": "Audio Review",
       "url": "https://www.instagram.com/reel/DeogDf1vZrX/",
@@ -78,7 +78,7 @@
       "id": "tc3",
       "category": "tech",
       "location": "Everyday Carry",
-      "title": "Apple MacBook Air",
+      "title": "MacBook Air — Daily Workflow",
       "type": "laptop",
       "tag": "Workflow",
       "url": "https://www.instagram.com/reel/DdLiTx8PD7f/",
@@ -87,8 +87,8 @@
     {
       "id": "tc4",
       "category": "tech",
-      "location": "Creator Studio",
-      "title": "Minimal Desk Setup",
+      "location": "Creator Studio · Bangalore",
+      "title": "Minimal Desk Setup & Peripherals",
       "type": "monitor",
       "tag": "Workspace",
       "url": "https://www.instagram.com/reel/DeCAaYxv-O7/",

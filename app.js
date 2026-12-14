@@ -85,7 +85,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeBtn = document.getElementById('glimpseClose');
 
   function openGlimpseModal(post) {
-    document.getElementById('glimpseImg').style.backgroundImage = `url('${post.image}')`;
+    const imgEl = document.getElementById('glimpseImg');
+    // Tech reels have no local image asset — show a clean branded panel instead of a blank image.
+    if (post.image) {
+      imgEl.style.backgroundImage = `url('${post.image}')`;
+      imgEl.classList.remove('is-no-image');
+    } else {
+      imgEl.style.backgroundImage = 'none';
+      imgEl.classList.add('is-no-image');
+    }
     document.getElementById('glimpseCategory').textContent = post.category;
     document.getElementById('glimpseLocation').textContent = post.location;
     document.getElementById('glimpseTitle').textContent = post.title;
@@ -108,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadFeed();
 
   /* ==========================================================================
-     WORK SECTION — Tab Switching (Travel / Tech / Outfits)
+     WORK SECTION — Tab Switching (Travel / Tech)
      ========================================================================== */
   const workTabs = document.querySelectorAll('.work-tab');
   const workPanels = document.querySelectorAll('.work-panel');
