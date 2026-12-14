@@ -1,71 +1,102 @@
 {
   "posts": [
     {
-      "id": "p1",
+      "id": "t1",
       "category": "travel",
-      "location": "Resort, Ooty",
-      "title": "Outfit + misty ridges at dawn",
+      "location": "Ooty",
+      "title": "Mango Hill Shola, Ooty",
       "image": "assets/posts/p1.jpg",
       "url": "https://www.instagram.com/p/DL7ZmekvhfT/",
-      "date": "2026-08-01"
+      "date": "2026-10-01"
     },
     {
-      "id": "p2",
+      "id": "t2",
       "category": "travel",
-      "location": "Resort, Munnar",
-      "title": "Golden hour by the forest",
-      "image": "assets/posts/p2.jpg",
-      "url": "https://www.instagram.com/p/DH3r3UtTNmh/",
-      "date": "2026-07-15"
-    },
-    {
-      "id": "p3",
-      "category": "outfit",
-      "location": "Heritage stay, Kodaikanal",
-      "title": "Outfit against ancient stone",
+      "location": "Kodaikanal",
+      "title": "Villa Retreat — Princess of Hills",
       "image": "assets/posts/p3.jpg",
       "url": "https://www.instagram.com/p/DA0LVQEvaoH/",
-      "date": "2026-06-20"
+      "date": "2026-09-15"
     },
     {
-      "id": "p4",
+      "id": "t3",
       "category": "travel",
-      "location": "Resort, Ooty",
-      "title": "High peaks, open skies",
-      "image": "assets/posts/p4.jpg",
-      "url": "https://www.instagram.com/p/Dbk38cXj4tu/",
-      "date": "2026-05-10"
-    },
-    {
-      "id": "p5",
-      "category": "travel",
-      "location": "Jim Corbett",
-      "title": "Finding tiger trails",
+      "location": "Corbett",
+      "title": "Saraca Resort & Spa, Corbett",
       "image": "assets/posts/p5.jpg",
       "url": "https://www.instagram.com/p/DW3utm_j4sD/",
-      "date": "2026-04-05"
+      "date": "2026-08-20"
     },
     {
-      "id": "p6",
+      "id": "t4",
       "category": "travel",
-      "location": "Resort, Munnar",
-      "title": "Disconnect to reconnect",
+      "location": "Munnar",
+      "title": "Eden Woods Resort, Munnar",
+      "image": "assets/posts/p2.jpg",
+      "url": "https://www.instagram.com/p/DH3r3UtTNmh/",
+      "date": "2026-07-10"
+    },
+    {
+      "id": "t5",
+      "category": "travel",
+      "location": "Ooty",
+      "title": "Destiny Farm Resort, Ooty",
+      "image": "assets/posts/p4.jpg",
+      "url": "https://www.instagram.com/p/Dbk38cXj4tu/",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "t6",
+      "category": "travel",
+      "location": "Munnar",
+      "title": "Tulsi Village Retreat, Munnar KL",
       "image": "assets/posts/p6.jpg",
       "url": "https://www.instagram.com/p/DIHGs4VzeKH/",
-      "date": "2026-03-18"
+      "date": "2026-05-18"
     },
     {
-      "id": "p7",
-      "category": "outfit",
-      "location": "Goa",
-      "title": "Coastal vibes",
-      "image": "assets/posts/p7.jpg",
-      "url": "https://www.instagram.com/p/C-SW_t0oH0J/",
-      "date": "2026-01-28"
+      "id": "tc1",
+      "category": "tech",
+      "location": "Apple Ecosystem",
+      "title": "Apple MacBook Air M5",
+      "type": "laptop",
+      "tag": "Featured Reel",
+      "url": "https://www.instagram.com/reel/De1XToBvGcT/",
+      "date": "2026-11-01"
+    },
+    {
+      "id": "tc2",
+      "category": "tech",
+      "location": "Acoustic Gear",
+      "title": "Marshall Acton 3",
+      "type": "speaker",
+      "tag": "Audio Review",
+      "url": "https://www.instagram.com/reel/DeogDf1vZrX/",
+      "date": "2026-10-15"
+    },
+    {
+      "id": "tc3",
+      "category": "tech",
+      "location": "Everyday Carry",
+      "title": "Apple MacBook Air",
+      "type": "laptop",
+      "tag": "Workflow",
+      "url": "https://www.instagram.com/reel/DdLiTx8PD7f/",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "tc4",
+      "category": "tech",
+      "location": "Creator Studio",
+      "title": "Minimal Desk Setup",
+      "type": "monitor",
+      "tag": "Workspace",
+      "url": "https://www.instagram.com/reel/DeCAaYxv-O7/",
+      "date": "2026-08-12"
     }
   ],
   "meta": {
-    "lastUpdated": "2026-09-06",
-    "note": "Update this file manually or use the Instagram Bookmarklet. See SETUP.md for instructions."
+    "lastUpdated": "2026-12-14",
+    "note": "Curated official travel and tech reels for brand partnerships."
   }
 }
